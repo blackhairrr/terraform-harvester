@@ -1,0 +1,25 @@
+# Harvester Provider Configuration
+# Set the path to your downloaded Harvester Kubeconfig file
+harvester_kubeconfig_path = "~/.kube/config"
+
+# Virtual Machine Configuration
+vm_name      = "ubuntu24-vm"
+vm_namespace = "default"
+cpu_cores    = 2
+memory_size  = "4Gi"
+disk_size    = "20Gi"
+
+# Reference to the pre-uploaded Image in Harvester
+# Replace image-xxxxx with the actual Harvester resource name of your Ubuntu 24 image
+image_name      = "image-xxxxx"
+image_namespace = "harvester-public"
+
+# Custom VLAN Network to be created by Terraform
+vlan_network_name      = "vlan100"
+vlan_network_namespace = "default"
+vlan_id                = 100
+vlan_cluster_network   = "mgmt" # Usually "mgmt" or the configured default cluster network name
+
+# VM access credentials (injected via cloud-init)
+ssh_username   = "ubuntu"
+ssh_public_key = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQ..."
